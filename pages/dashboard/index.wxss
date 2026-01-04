@@ -18,6 +18,29 @@
   margin: 12rpx;
 }
 
+.daily-cost-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx;
+  margin: 12rpx;
+  background: linear-gradient(135deg, #fff9e6, #fff3cd);
+}
+
+.daily-cost-card .stats-value {
+  font-size: 40rpx;
+}
+
+.stats-hint {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.text-warning {
+  color: #fa8c16;
+}
+
 .stats-label {
   font-size: 28rpx;
   color: #666;

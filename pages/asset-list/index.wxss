@@ -131,6 +131,27 @@
   flex-wrap: wrap;
 }
 
+/* 每日成本 */
+.daily-cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx dashed #eee;
+}
+
+.daily-cost-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.daily-cost-value {
+  font-size: 26rpx;
+  color: #fa8c16;
+  font-weight: 500;
+}
+
 .tag {
   font-size: 20rpx;
   color: #666;
@@ -196,13 +217,53 @@
   margin-bottom: 40rpx;
 }
 
+/* 详情弹窗遮罩层 */
+.detail-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.detail-modal-mask.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 详情弹窗容器 */
+.detail-modal-container {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.detail-modal-container.show {
+  transform: translateY(0);
+  visibility: visible;
+}
+
 /* 弹窗样式 */
 .detail-sheet {
   background: #fff;
   width: 100%;
   display: flex;
   flex-direction: column;
-  /* page-container 默认会有圆角，这里不需要额外设置 */
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
 }
 
 .modal-header {

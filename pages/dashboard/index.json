@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "概览",
+  "navigationBarTitleText": "有数",
   "usingComponents": {
     "asset-form-modal": "../../components/asset-form-modal/index"
   }

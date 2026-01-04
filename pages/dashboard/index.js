@@ -26,6 +26,10 @@ Page({
 
   async loadStats() {
     const stats = await assetApi.getStats();
+    // 格式化每日成本显示
+    stats.dailyCostDisplay = stats.dailyCost
+      ? stats.dailyCost.toFixed(2)
+      : "0.00";
     this.setData({ stats });
   },
 

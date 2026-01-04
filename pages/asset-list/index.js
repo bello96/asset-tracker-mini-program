@@ -45,7 +45,7 @@ Page({
 
     const list = await assetApi.getList(filter);
     const assets = list.map((item) => {
-      let usageProgress, usedDays, overDays;
+      let usageProgress, usedDays, overDays, dailyCost;
 
       // 计算使用进度（仅对使用中且有预计使用时长的资产）
       if (item.status === "active" && item.expectedDays && item.purchaseDate) {
@@ -58,6 +58,18 @@ Page({
         }
       }
 
+      // 计算每日成本（购入价/已使用天数）
+      if (item.purchaseDate) {
+        const purchaseDate = new Date(item.purchaseDate);
+        purchaseDate.setHours(0, 0, 0, 0);
+        const itemUsedDays = Math.floor(
+          (today - purchaseDate) / (1000 * 60 * 60 * 24)
+        );
+        if (itemUsedDays > 0) {
+          dailyCost = (Number(item.purchasePrice) / itemUsedDays).toFixed(2);
+        }
+      }
+
       return {
         ...item,
         translateX: 0,
@@ -65,6 +77,7 @@ Page({
         usageProgress,
         usedDays,
         overDays,
+        dailyCost,
       };
     });
     this.setData({ assets });
@@ -212,6 +225,15 @@ Page({
       showModal: false,
       selectedAsset: null,
     });
+  },
+
+  // 阻止滑动穿透
+  preventMove() {
+    // 空函数，用于阻止事件冒泡
+  },
+
+  preventTap() {
+    // 空函数，用于阻止点击穿透
   },
 
   // --- 表单弹窗逻辑 ---

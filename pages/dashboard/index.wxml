@@ -19,6 +19,13 @@
         </view>
       </view>
     </view>
+
+    <!-- 每日成本 -->
+    <view class="card daily-cost-card">
+      <view class="stats-label">每日成本</view>
+      <view class="stats-value text-warning">¥{{stats.dailyCostDisplay}}/天</view>
+      <view class="stats-hint">使用中资产的日均耗费</view>
+    </view>
   </view>
 
   <!-- 状态概览 -->
@@ -48,8 +55,6 @@
         class="recent-item" 
         wx:for="{{recentAssets}}" 
         wx:key="id"
-        bindtap="onAssetTap"
-        data-id="{{item.id}}"
       >
         <view class="recent-info">
           <view class="recent-name">{{item.name}}</view>

@@ -58,6 +58,12 @@
               </view>
             </view>
 
+            <!-- 每日成本 -->
+            <view class="daily-cost-row" wx:if="{{item.dailyCost}}">
+              <text class="daily-cost-label">每日成本</text>
+              <text class="daily-cost-value">¥{{item.dailyCost}}/天</text>
+            </view>
+
             <view class="tags-row mt-2" wx:if="{{item.tags && item.tags.length}}">
               <view class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</view>
             </view>
@@ -80,20 +86,14 @@
     <view wx:else class="empty-state">
       <image class="empty-icon" src="/assets/empty.png" mode="aspectFit"></image>
       <view class="empty-text">暂无资产数据</view>
-      <!-- 这里的按钮保留，作为空状态下的唯一入口 -->
-      <button class="btn-primary mt-2" bindtap="onAddAsset">记一笔</button>
+      <!-- 只有全部tab为空时才显示添加按钮 -->
+      <button class="btn-primary mt-2" bindtap="onAddAsset" wx:if="{{currentFilter === 'all'}}">记一笔</button>
     </view>
   </view>
 
-  <!-- 详情弹窗 (使用 page-container) -->
-  <page-container 
-    show="{{showModal}}" 
-    round="{{true}}" 
-    overlay="{{true}}" 
-    position="bottom" 
-    custom-style="z-index: 999;"
-    bind:clickoverlay="closeModal"
-  >
+  <!-- 详情弹窗 (自定义底部弹窗，覆盖tabbar) -->
+  <view class="detail-modal-mask {{showModal ? 'show' : ''}}" catchtap="closeModal" catchtouchmove="preventMove"></view>
+  <view class="detail-modal-container {{showModal ? 'show' : ''}}" catchtap="preventTap" catchtouchmove="preventMove">
     <view class="detail-sheet">
       <view class="modal-header">
         <text class="modal-title">资产详情</text>
@@ -152,7 +152,7 @@
         <view style="height: 40rpx;"></view>
       </scroll-view>
     </view>
-  </page-container>
+  </view>
 
   <!-- 表单弹窗 -->
   <asset-form-modal 

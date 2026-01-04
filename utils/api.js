@@ -8,22 +8,57 @@ const getDB = () => {
   return wx.cloud.database();
 };
 
+// 获取当前用户的 openid
+let cachedOpenId = null;
+const getOpenId = async () => {
+  if (cachedOpenId) return cachedOpenId;
+
+  try {
+    const res = await wx.cloud.callFunction({
+      name: "getOpenId",
+    });
+    cachedOpenId = res.result.openid;
+    return cachedOpenId;
+  } catch (e) {
+    console.error("获取 openid 失败", e);
+    // 如果云函数不存在，尝试使用本地登录
+    try {
+      const loginRes = await wx.cloud.callFunction({
+        name: "login",
+      });
+      cachedOpenId = loginRes.result.openid;
+      return cachedOpenId;
+    } catch (e2) {
+      console.error("登录失败", e2);
+      return null;
+    }
+  }
+};
+
 const assetApi = {
-  // 获取资产列表
+  // 获取资产列表（只获取当前用户的数据）
   getList: async (status) => {
     const db = getDB();
-    const collection = db.collection(COLLECTION_NAME);
+    const _ = db.command;
 
-    let query = collection;
+    // 构建查询条件
+    let whereCondition = {};
     if (status) {
-      query = query.where({ status });
+      whereCondition.status = status;
     }
 
     try {
-      const res = await query.orderBy("updatedAt", "desc").get();
+      // 云数据库在设置了"仅创建者可读写"权限后，会自动过滤只返回当前用户的数据
+      const res = await db
+        .collection(COLLECTION_NAME)
+        .where(whereCondition)
+        .orderBy("updatedAt", "desc")
+        .limit(100)
+        .get();
+
       return res.data.map((item) => ({
         ...item,
-        id: item._id, // 将云数据库的 _id 映射为 id
+        id: item._id,
       }));
     } catch (e) {
       console.error("获取资产列表失败", e);
@@ -53,6 +88,7 @@ const assetApi = {
       status: data.status || "active",
       createdAt: now,
       updatedAt: now,
+      // _openid 字段会由云数据库自动添加
     };
 
     try {
@@ -67,7 +103,7 @@ const assetApi = {
   // 更新资产
   update: async (data) => {
     const db = getDB();
-    const { id, _id, ...updateData } = data;
+    const { id, _id, _openid, ...updateData } = data; // 排除 _openid，不能修改
     const docId = id || _id;
 
     updateData.updatedAt = new Date().toISOString();
@@ -114,14 +150,13 @@ const assetApi = {
     });
   },
 
-  // 获取统计数据
+  // 获取统计数据（只统计当前用户的数据）
   getStats: async () => {
     const db = getDB();
-    const _ = db.command;
 
     try {
-      // 获取所有资产
-      const res = await db.collection(COLLECTION_NAME).get();
+      // 云数据库在设置了正确权限后，会自动过滤只返回当前用户的数据
+      const res = await db.collection(COLLECTION_NAME).limit(1000).get();
       const assets = res.data;
 
       const activeAssets = assets.filter((a) => a.status === "active");
@@ -144,6 +179,22 @@ const assetApi = {
         activeCount: activeAssets.length,
         soldCount: soldAssets.length,
         retiredCount: assets.filter((a) => a.status === "retired").length,
+        // 每日成本：所有使用中资产的每日成本之和（购入价/已使用天数）
+        dailyCost: activeAssets.reduce((sum, a) => {
+          if (a.purchaseDate) {
+            const purchaseDate = new Date(a.purchaseDate);
+            const today = new Date();
+            purchaseDate.setHours(0, 0, 0, 0);
+            today.setHours(0, 0, 0, 0);
+            const usedDays = Math.floor(
+              (today - purchaseDate) / (1000 * 60 * 60 * 24)
+            );
+            if (usedDays > 0) {
+              return sum + (Number(a.purchasePrice) || 0) / usedDays;
+            }
+          }
+          return sum;
+        }, 0),
       };
     } catch (e) {
       console.error("获取统计数据失败", e);
@@ -154,6 +205,7 @@ const assetApi = {
         activeCount: 0,
         soldCount: 0,
         retiredCount: 0,
+        dailyCost: 0,
       };
     }
   },
