@@ -14,6 +14,7 @@ Page({
     startX: 0,
     startY: 0,
     isMoving: false, // 是否正在水平滑动
+    isVertical: false, // 是否为垂直滚动
   },
 
   onShow() {
@@ -142,13 +143,19 @@ Page({
 
       // 判断是否为水平滑动
       if (!this.data.isMoving) {
-        // 首次判断方向
+        // 首次判断方向：如果垂直位移大于水平位移，认为是竖直滚动
         if (Math.abs(disY) > Math.abs(disX)) {
-          // 垂直滚动，不处理
+          // 垂直滚动，标记为竖滑，后续不再处理
+          this.setData({ isMoving: false, isVertical: true });
           return;
         }
         // 水平滑动，设置标记
-        this.setData({ isMoving: true });
+        this.setData({ isMoving: true, isVertical: false });
+      }
+
+      // 如果是垂直滚动，不处理
+      if (this.data.isVertical) {
+        return;
       }
 
       let translateX = 0;
@@ -193,6 +200,7 @@ Page({
       [key]: translateX,
       [transitionKey]: true,
       isMoving: false, // 重置滑动标记
+      isVertical: false, // 重置垂直滚动标记
     });
   },
 
