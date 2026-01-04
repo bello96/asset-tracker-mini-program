@@ -1,0 +1,19 @@
+<!-- custom-tab-bar/index.wxml -->
+<view class="tab-bar">
+  <!-- 概览 -->
+  <view class="tab-bar-item" bindtap="switchTab" data-path="/pages/dashboard/index" data-index="0">
+    <image class="tab-icon" src="{{selected === 0 ? '/assets/dashboard-active.png' : '/assets/dashboard.png'}}"></image>
+    <view class="tab-text" style="color: {{selected === 0 ? '#1296db' : '#999999'}}">概览</view>
+  </view>
+  
+  <!-- 中间新增按钮 -->
+  <view class="tab-bar-item add-btn-wrapper" bindtap="onAddAsset">
+    <view class="add-btn">+</view>
+  </view>
+  
+  <!-- 资产 -->
+  <view class="tab-bar-item" bindtap="switchTab" data-path="/pages/asset-list/index" data-index="1">
+    <image class="tab-icon" src="{{selected === 1 ? '/assets/list-active.png' : '/assets/list.png'}}"></image>
+    <view class="tab-text" style="color: {{selected === 1 ? '#1296db' : '#999999'}}">资产</view>
+  </view>
+</view>

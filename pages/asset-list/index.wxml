@@ -1,0 +1,164 @@
+<!-- pages/asset-list/index.wxml -->
+<view class="container" bindtap="onContainerTap">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <view 
+      class="filter-item {{currentFilter === 'all' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-status="all"
+    >全部</view>
+    <view 
+      class="filter-item {{currentFilter === 'active' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-status="active"
+    >使用中</view>
+    <view 
+      class="filter-item {{currentFilter === 'sold' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-status="sold"
+    >已卖出</view>
+    <view 
+      class="filter-item {{currentFilter === 'retired' ? 'active' : ''}}" 
+      bindtap="onFilterChange" 
+      data-status="retired"
+    >已报废</view>
+  </view>
+
+  <!-- 列表内容 -->
+  <view class="list-content">
+    <block wx:if="{{assets.length > 0}}">
+      <view class="swipe-item-wrapper" wx:for="{{assets}}" wx:key="id">
+        <!-- 背景操作按钮 -->
+        <view class="swipe-actions">
+          <view class="action-btn edit" catchtap="onEdit" data-id="{{item.id}}">编辑</view>
+          <view class="action-btn delete" catchtap="onDelete" data-id="{{item.id}}">删除</view>
+        </view>
+        
+        <!-- 前景内容卡片 -->
+        <view 
+          class="swipe-content" 
+          style="transform: translateX({{item.translateX}}px); transition: {{item.transition ? 'transform 0.3s' : 'none'}};"
+          bindtouchstart="onTouchStart" 
+          catchtouchmove="onTouchMove"
+          bindtouchend="onTouchEnd"
+          data-index="{{index}}"
+          bindtap="showDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="card asset-item">
+            <view class="flex-row justify-between mb-2">
+              <view class="asset-name">{{item.name}}</view>
+              <view class="asset-price">¥{{item.purchasePrice}}</view>
+            </view>
+            
+            <view class="flex-row justify-between">
+              <view class="asset-date text-secondary">{{item.purchaseDate}} 购入</view>
+              <view class="asset-status status-{{item.status}}">
+                {{item.status === 'active' ? '使用中' : (item.status === 'sold' ? '已卖出' : '已报废')}}
+              </view>
+            </view>
+
+            <view class="tags-row mt-2" wx:if="{{item.tags && item.tags.length}}">
+              <view class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</view>
+            </view>
+
+            <!-- 使用进度条 -->
+            <view class="progress-section" wx:if="{{item.status === 'active' && item.expectedDays && item.usageProgress !== undefined}}">
+              <view class="progress-bar">
+                <view class="progress-fill {{item.usageProgress >= 100 ? 'expired' : ''}}" style="width: {{item.usageProgress > 100 ? 100 : item.usageProgress}}%"></view>
+              </view>
+              <view class="progress-text">
+                <text wx:if="{{item.usageProgress >= 100}}">已超期 {{item.overDays}} 天</text>
+                <text wx:else>已使用 {{item.usedDays}}/{{item.expectedDays}} 天 ({{item.usageProgress}}%)</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:else class="empty-state">
+      <image class="empty-icon" src="/assets/empty.png" mode="aspectFit"></image>
+      <view class="empty-text">暂无资产数据</view>
+      <!-- 这里的按钮保留，作为空状态下的唯一入口 -->
+      <button class="btn-primary mt-2" bindtap="onAddAsset">记一笔</button>
+    </view>
+  </view>
+
+  <!-- 详情弹窗 (使用 page-container) -->
+  <page-container 
+    show="{{showModal}}" 
+    round="{{true}}" 
+    overlay="{{true}}" 
+    position="bottom" 
+    custom-style="z-index: 999;"
+    bind:clickoverlay="closeModal"
+  >
+    <view class="detail-sheet">
+      <view class="modal-header">
+        <text class="modal-title">资产详情</text>
+        <view class="close-btn" bindtap="closeModal">×</view>
+      </view>
+      
+      <scroll-view scroll-y class="modal-body" style="max-height: 60vh;" wx:if="{{selectedAsset}}">
+        <view class="detail-row">
+          <text class="label">名称</text>
+          <text class="value bold">{{selectedAsset.name}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="label">状态</text>
+          <view class="status-tag status-{{selectedAsset.status}}">
+            {{selectedAsset.status === 'active' ? '使用中' : (selectedAsset.status === 'sold' ? '已卖出' : '已报废')}}
+          </view>
+        </view>
+        <view class="detail-row">
+          <text class="label">购入价格</text>
+          <text class="value price">¥{{selectedAsset.purchasePrice}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="label">购入日期</text>
+          <text class="value">{{selectedAsset.purchaseDate}}</text>
+        </view>
+        
+        <block wx:if="{{selectedAsset.soldPrice}}">
+          <view class="detail-row">
+            <text class="label">卖出价格</text>
+            <text class="value price">¥{{selectedAsset.soldPrice}}</text>
+          </view>
+          <view class="detail-row">
+            <text class="label">卖出日期</text>
+            <text class="value">{{selectedAsset.soldDate}}</text>
+          </view>
+        </block>
+
+        <view class="detail-row" wx:if="{{selectedAsset.retiredDate}}">
+          <text class="label">报废日期</text>
+          <text class="value">{{selectedAsset.retiredDate}}</text>
+        </view>
+
+        <view class="detail-section" wx:if="{{selectedAsset.tags && selectedAsset.tags.length}}">
+          <text class="label block">标签</text>
+          <view class="tags-wrap">
+            <view class="tag" wx:for="{{selectedAsset.tags}}" wx:key="*this">{{item}}</view>
+          </view>
+        </view>
+
+        <view class="detail-section" wx:if="{{selectedAsset.notes}}">
+          <text class="label block">备注</text>
+          <text class="value note-text">{{selectedAsset.notes}}</text>
+        </view>
+        
+        <!-- 底部占位，防止贴底 -->
+        <view style="height: 40rpx;"></view>
+      </scroll-view>
+    </view>
+  </page-container>
+
+  <!-- 表单弹窗 -->
+  <asset-form-modal 
+    show="{{showForm}}" 
+    assetId="{{editingAssetId}}" 
+    bind:close="closeFormModal" 
+    bind:success="onFormSuccess"
+  />
+</view>

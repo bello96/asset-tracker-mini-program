@@ -1,0 +1,53 @@
+<!-- pages/asset-detail/index.wxml -->
+<view class="container" wx:if="{{asset}}">
+  <view class="card">
+    <view class="header">
+      <view class="title">{{asset.name}}</view>
+      <view class="status status-{{asset.status}}">
+        {{asset.status === 'active' ? '使用中' : (asset.status === 'sold' ? '已卖出' : '已报废')}}
+      </view>
+    </view>
+    
+    <view class="price-row">
+      <text class="currency">¥</text>
+      <text class="amount">{{asset.purchasePrice}}</text>
+    </view>
+
+    <view class="info-grid">
+      <view class="info-item">
+        <view class="label">购入日期</view>
+        <view class="value">{{asset.purchaseDate}}</view>
+      </view>
+      <view class="info-item" wx:if="{{asset.soldPrice}}">
+        <view class="label">卖出价格</view>
+        <view class="value">¥{{asset.soldPrice}}</view>
+      </view>
+      <view class="info-item" wx:if="{{asset.soldDate}}">
+        <view class="label">卖出日期</view>
+        <view class="value">{{asset.soldDate}}</view>
+      </view>
+      <view class="info-item" wx:if="{{asset.retiredDate}}">
+        <view class="label">报废日期</view>
+        <view class="value">{{asset.retiredDate}}</view>
+      </view>
+    </view>
+
+    <view class="tags-section" wx:if="{{asset.tags && asset.tags.length}}">
+      <view class="tag" wx:for="{{asset.tags}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="notes-section" wx:if="{{asset.notes}}">
+      <view class="label">备注</view>
+      <view class="content">{{asset.notes}}</view>
+    </view>
+  </view>
+
+  <view class="footer-actions">
+    <block wx:if="{{asset.status === 'active'}}">
+      <button class="btn btn-edit" bindtap="onEdit">编辑</button>
+      <button class="btn btn-sell" bindtap="onSell">卖出</button>
+      <button class="btn btn-retire" bindtap="onRetire">报废</button>
+    </block>
+    <button class="btn btn-delete" bindtap="onDelete">删除</button>
+  </view>
+</view>

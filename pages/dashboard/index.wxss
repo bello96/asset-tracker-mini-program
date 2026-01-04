@@ -1,0 +1,143 @@
+/* pages/dashboard/index.wxss */
+.stats-container {
+  padding: 0 12rpx;
+}
+
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.sub-stats-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 12rpx;
+}
+
+.stats-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.stats-value {
+  font-size: 48rpx;
+  font-weight: bold;
+}
+
+.text-success {
+  color: #52c41a;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+  padding-left: 12rpx;
+  border-left: 8rpx solid #1296db;
+}
+
+.status-grid {
+  display: flex;
+  justify-content: space-around;
+  padding: 20rpx 0;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-count {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.status-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.action-area {
+  padding: 40rpx;
+  margin-top: auto;
+}
+
+/* 最近添加 */
+.recent-list {
+  margin-top: 16rpx;
+}
+
+.recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.recent-name {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.recent-tag {
+  font-size: 22rpx;
+  color: #1296db;
+  background: rgba(18, 150, 219, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+}
+
+.recent-right {
+  text-align: right;
+  margin-left: 20rpx;
+}
+
+.recent-price {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.recent-date {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.empty-recent {
+  padding: 40rpx 0;
+  text-align: center;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

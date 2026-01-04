@@ -1,0 +1,80 @@
+<!-- pages/dashboard/index.wxml -->
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-container">
+    <view class="card stats-card">
+      <view class="stats-label">总资产净值</view>
+      <view class="stats-value text-primary">¥{{stats.totalValue}}</view>
+    </view>
+    
+    <view class="flex-row justify-between">
+      <view class="card sub-stats-card">
+        <view class="stats-label">总投入</view>
+        <view class="stats-value">¥{{stats.totalCost}}</view>
+      </view>
+      <view class="card sub-stats-card">
+        <view class="stats-label">已变现盈亏</view>
+        <view class="stats-value {{stats.totalProfit >= 0 ? 'text-danger' : 'text-success'}}">
+          {{stats.totalProfit >= 0 ? '+' : ''}}¥{{stats.totalProfit}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 状态概览 -->
+  <view class="card">
+    <view class="section-title">资产状态</view>
+    <view class="status-grid">
+      <view class="status-item" bindtap="navigateToAssets" data-status="active">
+        <view class="status-count text-primary">{{stats.activeCount}}</view>
+        <view class="status-label">使用中</view>
+      </view>
+      <view class="status-item" bindtap="navigateToAssets" data-status="sold">
+        <view class="status-count text-secondary">{{stats.soldCount}}</view>
+        <view class="status-label">已卖出</view>
+      </view>
+      <view class="status-item" bindtap="navigateToAssets" data-status="retired">
+        <view class="status-count text-secondary">{{stats.retiredCount}}</view>
+        <view class="status-label">已报废</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近添加 -->
+  <view class="card">
+    <view class="section-title">最近添加</view>
+    <view class="recent-list" wx:if="{{recentAssets.length > 0}}">
+      <view 
+        class="recent-item" 
+        wx:for="{{recentAssets}}" 
+        wx:key="id"
+        bindtap="onAssetTap"
+        data-id="{{item.id}}"
+      >
+        <view class="recent-info">
+          <view class="recent-name">{{item.name}}</view>
+          <view class="recent-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="recent-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+        </view>
+        <view class="recent-right">
+          <view class="recent-price">¥{{item.purchasePrice}}</view>
+          <view class="recent-date">{{item.purchaseDate}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-recent" wx:else>
+      <text class="empty-text">暂无记录，点击 + 添加资产</text>
+    </view>
+  </view>
+
+  <!-- 底部占位，防止被tabBar遮挡 -->
+  <view style="height: 120rpx;"></view>
+
+  <!-- 表单弹窗 -->
+  <asset-form-modal 
+    show="{{showForm}}" 
+    bind:close="closeFormModal" 
+    bind:success="onFormSuccess"
+  />
+</view>

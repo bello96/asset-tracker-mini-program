@@ -1,0 +1,129 @@
+<!-- components/asset-form-modal/index.wxml -->
+<view class="modal-mask {{show ? 'show' : ''}}" catchtap="onClose" catchtouchmove="preventMove"></view>
+<view class="modal-container {{show ? 'show' : ''}}" catchtap="preventTap" catchtouchmove="preventMove">
+  <view class="form-sheet">
+    <view class="modal-header">
+      <text class="modal-title">{{isEdit ? '编辑资产' : '记一笔'}}</text>
+      <view class="close-btn" bindtap="onClose">×</view>
+    </view>
+
+    <scroll-view scroll-y class="modal-body" style="max-height: 60vh;">
+      <form bindsubmit="onSubmit">
+        <view class="form-group">
+          <view class="form-item">
+            <view class="label">资产名称</view>
+            <input class="input" name="name" value="{{formData.name}}" placeholder="请输入资产名称" />
+          </view>
+          
+          <view class="form-item">
+            <view class="label">购入价格</view>
+            <input class="input" name="purchasePrice" type="number" value="{{formData.purchasePrice}}" placeholder="请输入正整数" />
+          </view>
+
+          <view class="form-item">
+            <view class="label">预计使用</view>
+            <view class="input-with-unit">
+              <input class="input flex-1" name="expectedDays" type="number" value="{{formData.expectedDays}}" placeholder="请输入天数" />
+              <text class="unit">天</text>
+            </view>
+          </view>
+
+          <view class="form-item">
+            <view class="label">购入日期</view>
+            <picker mode="date" value="{{formData.purchaseDate}}" bindchange="onDateChange" data-field="purchaseDate">
+              <view class="picker {{formData.purchaseDate ? '' : 'placeholder'}}">
+                {{formData.purchaseDate || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+
+          <!-- 编辑时显示状态选择 -->
+          <view class="form-item" wx:if="{{isEdit}}">
+            <view class="label">资产状态</view>
+            <view class="status-options">
+              <view 
+                class="status-option {{formData.status === item.value ? 'selected' : ''}}" 
+                wx:for="{{statusOptions}}" 
+                wx:key="value"
+                bindtap="onStatusChange"
+                data-status="{{item.value}}"
+              >{{item.label}}</view>
+            </view>
+          </view>
+
+          <!-- 卖出时显示卖出价格和日期 -->
+          <block wx:if="{{formData.status === 'sold'}}">
+            <view class="form-item">
+              <view class="label">卖出价格</view>
+              <input class="input" name="soldPrice" type="number" value="{{formData.soldPrice}}" placeholder="请输入卖出价格" bindinput="onSoldPriceInput" />
+            </view>
+            <view class="form-item">
+              <view class="label">卖出日期</view>
+              <picker mode="date" value="{{formData.soldDate}}" bindchange="onDateChange" data-field="soldDate">
+                <view class="picker {{formData.soldDate ? '' : 'placeholder'}}">
+                  {{formData.soldDate || '请选择日期'}}
+                </view>
+              </picker>
+            </view>
+          </block>
+
+          <!-- 报废时显示报废日期 -->
+          <view class="form-item" wx:if="{{formData.status === 'retired'}}">
+            <view class="label">报废日期</view>
+            <picker mode="date" value="{{formData.retiredDate}}" bindchange="onDateChange" data-field="retiredDate">
+              <view class="picker {{formData.retiredDate ? '' : 'placeholder'}}">
+                {{formData.retiredDate || '请选择日期'}}
+              </view>
+            </picker>
+          </view>
+
+          <view class="form-item tags-section">
+            <view class="label">标签</view>
+            <view class="tags-content">
+              <view class="preset-tags">
+                <view 
+                  class="preset-tag {{selectedTags.includes(tag) ? 'selected' : ''}}" 
+                  wx:for="{{presetTags}}" 
+                  wx:key="*this" 
+                  wx:for-item="tag"
+                  bindtap="onToggleTag"
+                  data-tag="{{tag}}"
+                >{{tag}}</view>
+              </view>
+              <view class="custom-tag-input">
+                <input 
+                  class="input" 
+                  value="{{customTag}}" 
+                  placeholder="自定义标签" 
+                  bindinput="onCustomTagInput"
+                  bindconfirm="onAddCustomTag"
+                />
+                <view class="add-tag-btn" bindtap="onAddCustomTag" wx:if="{{customTag}}">添加</view>
+              </view>
+              <view class="selected-tags" wx:if="{{selectedTags.length > 0}}">
+                <view class="selected-tag" wx:for="{{selectedTags}}" wx:key="*this">
+                  {{item}}
+                  <text class="remove-tag" catchtap="onRemoveTag" data-tag="{{item}}">×</text>
+                </view>
+              </view>
+            </view>
+          </view>
+          <!-- 隐藏的 input 用于表单提交 -->
+          <input style="display:none" name="tags" value="{{selectedTags.join(' ')}}" />
+
+          <view class="form-item no-border notes-section">
+            <view class="label">备注</view>
+            <textarea class="textarea" name="notes" value="{{formData.notes}}" placeholder="请输入备注信息" auto-height />
+          </view>
+        </view>
+
+        <view class="btn-area">
+          <button class="btn-primary" form-type="submit">保存</button>
+        </view>
+        
+        <!-- 底部占位 -->
+        <view style="height: 40rpx;"></view>
+      </form>
+    </scroll-view>
+  </view>
+</view>

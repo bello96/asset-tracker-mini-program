@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "资产列表",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "asset-form-modal": "../../components/asset-form-modal/index"
+  }
+}

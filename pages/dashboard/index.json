@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "概览",
+  "usingComponents": {
+    "asset-form-modal": "../../components/asset-form-modal/index"
+  }
+}

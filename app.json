@@ -1,0 +1,35 @@
+{
+  "pages": [
+    "pages/dashboard/index",
+    "pages/asset-list/index",
+    "pages/asset-form/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "有数",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#1296db",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/index",
+        "text": "概览",
+        "iconPath": "assets/dashboard.png",
+        "selectedIconPath": "assets/dashboard-active.png"
+      },
+      {
+        "pagePath": "pages/asset-list/index",
+        "text": "资产",
+        "iconPath": "assets/list.png",
+        "selectedIconPath": "assets/list-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

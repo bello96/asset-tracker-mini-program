@@ -1,0 +1,39 @@
+<!-- pages/asset-form/index.wxml -->
+<view class="container">
+  <form bindsubmit="onSubmit">
+    <view class="form-group">
+      <view class="form-item">
+        <view class="label">资产名称</view>
+        <input class="input" name="name" value="{{formData.name}}" placeholder="请输入资产名称" />
+      </view>
+      
+      <view class="form-item">
+        <view class="label">购入价格</view>
+        <input class="input" name="purchasePrice" type="digit" value="{{formData.purchasePrice}}" placeholder="0.00" />
+      </view>
+
+      <view class="form-item">
+        <view class="label">购入日期</view>
+        <picker mode="date" value="{{formData.purchaseDate}}" bindchange="onDateChange">
+          <view class="picker {{formData.purchaseDate ? '' : 'placeholder'}}">
+            {{formData.purchaseDate || '请选择日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="label">标签</view>
+        <input class="input" name="tags" value="{{formData.tags}}" placeholder="多个标签用空格分隔" />
+      </view>
+
+      <view class="form-item no-border">
+        <view class="label">备注</view>
+        <textarea class="textarea" name="notes" value="{{formData.notes}}" placeholder="请输入备注信息" auto-height />
+      </view>
+    </view>
+
+    <view class="btn-area">
+      <button class="btn-primary" form-type="submit">保存</button>
+    </view>
+  </form>
+</view>

@@ -1,0 +1,50 @@
+/* pages/asset-form/index.wxss */
+.form-group {
+  background: #fff;
+  margin-top: 20rpx;
+  padding: 0 30rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.form-item.no-border {
+  border-bottom: none;
+}
+
+.label {
+  width: 180rpx;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.picker {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.picker.placeholder {
+  color: #999;
+}
+
+.textarea {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+  min-height: 100rpx;
+}
+
+.btn-area {
+  margin: 60rpx 30rpx;
+}
