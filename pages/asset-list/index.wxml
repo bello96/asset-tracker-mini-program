@@ -89,6 +89,9 @@
       <!-- 只有全部tab为空时才显示添加按钮 -->
       <button class="btn-primary mt-2" bindtap="onAddAsset" wx:if="{{currentFilter === 'all'}}">记一笔</button>
     </view>
+    
+    <!-- 底部占位 -->
+    <view style="height: 200rpx;"></view>
   </view>
 
   <!-- 详情弹窗 (自定义底部弹窗，覆盖tabbar) -->
@@ -100,56 +103,58 @@
         <view class="close-btn" bindtap="closeModal">×</view>
       </view>
       
-      <scroll-view scroll-y class="modal-body" style="max-height: 60vh;" wx:if="{{selectedAsset}}">
-        <view class="detail-row">
-          <text class="label">名称</text>
-          <text class="value bold">{{selectedAsset.name}}</text>
-        </view>
-        <view class="detail-row">
-          <text class="label">状态</text>
-          <view class="status-tag status-{{selectedAsset.status}}">
-            {{selectedAsset.status === 'active' ? '使用中' : (selectedAsset.status === 'sold' ? '已卖出' : '已报废')}}
-          </view>
-        </view>
-        <view class="detail-row">
-          <text class="label">购入价格</text>
-          <text class="value price">¥{{selectedAsset.purchasePrice}}</text>
-        </view>
-        <view class="detail-row">
-          <text class="label">购入日期</text>
-          <text class="value">{{selectedAsset.purchaseDate}}</text>
-        </view>
-        
-        <block wx:if="{{selectedAsset.soldPrice}}">
+      <scroll-view scroll-y class="modal-body" style="max-height: 80vh;" wx:if="{{selectedAsset}}">
+        <view class="detail-content">
           <view class="detail-row">
-            <text class="label">卖出价格</text>
-            <text class="value price">¥{{selectedAsset.soldPrice}}</text>
+            <text class="label">名称</text>
+            <text class="value bold">{{selectedAsset.name}}</text>
           </view>
           <view class="detail-row">
-            <text class="label">卖出日期</text>
-            <text class="value">{{selectedAsset.soldDate}}</text>
+            <text class="label">状态</text>
+            <view class="status-tag status-{{selectedAsset.status}}">
+              {{selectedAsset.status === 'active' ? '使用中' : (selectedAsset.status === 'sold' ? '已卖出' : '已报废')}}
+            </view>
           </view>
-        </block>
-
-        <view class="detail-row" wx:if="{{selectedAsset.retiredDate}}">
-          <text class="label">报废日期</text>
-          <text class="value">{{selectedAsset.retiredDate}}</text>
-        </view>
-
-        <view class="detail-section" wx:if="{{selectedAsset.tags && selectedAsset.tags.length}}">
-          <text class="label block">标签</text>
-          <view class="tags-wrap">
-            <view class="tag" wx:for="{{selectedAsset.tags}}" wx:key="*this">{{item}}</view>
+          <view class="detail-row">
+            <text class="label">购入价格</text>
+            <text class="value price">¥{{selectedAsset.purchasePrice}}</text>
           </view>
-        </view>
+          <view class="detail-row">
+            <text class="label">购入日期</text>
+            <text class="value">{{selectedAsset.purchaseDate}}</text>
+          </view>
+          
+          <block wx:if="{{selectedAsset.soldPrice}}">
+            <view class="detail-row">
+              <text class="label">卖出价格</text>
+              <text class="value price">¥{{selectedAsset.soldPrice}}</text>
+            </view>
+            <view class="detail-row">
+              <text class="label">卖出日期</text>
+              <text class="value">{{selectedAsset.soldDate}}</text>
+            </view>
+          </block>
 
-        <view class="detail-section" wx:if="{{selectedAsset.notes}}">
-          <text class="label block">备注</text>
-          <text class="value note-text">{{selectedAsset.notes}}</text>
+          <view class="detail-row" wx:if="{{selectedAsset.retiredDate}}">
+            <text class="label">报废日期</text>
+            <text class="value">{{selectedAsset.retiredDate}}</text>
+          </view>
+
+          <view class="detail-section" wx:if="{{selectedAsset.tags && selectedAsset.tags.length}}">
+            <text class="label block">标签</text>
+            <view class="tags-wrap">
+              <view class="tag" wx:for="{{selectedAsset.tags}}" wx:key="*this">{{item}}</view>
+            </view>
+          </view>
+
+          <view class="detail-section" wx:if="{{selectedAsset.notes}}">
+            <text class="label block">备注</text>
+            <text class="value note-text">{{selectedAsset.notes}}</text>
+          </view>
+          
+          <!-- 底部占位，防止贴底 -->
+          <view style="height: 40rpx;"></view>
         </view>
-        
-        <!-- 底部占位，防止贴底 -->
-        <view style="height: 40rpx;"></view>
       </scroll-view>
     </view>
   </view>

@@ -47,11 +47,9 @@ Page({
 
   navigateToAssets(e) {
     const status = e.currentTarget.dataset.status;
+    getApp().globalData.filterStatus = status;
     wx.switchTab({
       url: `/pages/asset-list/index`,
-      success: (res) => {
-        getApp().globalData.filterStatus = status;
-      },
     });
   },
 

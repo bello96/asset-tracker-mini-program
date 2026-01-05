@@ -287,9 +287,13 @@
 }
 
 .modal-body {
-  padding: 30rpx 40rpx; /* 增加左右内边距 */
+  /* padding: 30rpx 40rpx;  移除 padding，移到内部容器 */
   overflow-y: auto;
-  box-sizing: border-box; /* 确保 padding 不会撑大宽度 */
+  box-sizing: border-box;
+}
+
+.detail-content {
+  padding: 30rpx 40rpx;
 }
 
 .detail-row {

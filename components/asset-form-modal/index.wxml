@@ -1,36 +1,39 @@
 <!-- components/asset-form-modal/index.wxml -->
-<view class="modal-mask {{show ? 'show' : ''}}" catchtap="onClose" catchtouchmove="preventMove"></view>
-<view class="modal-container {{show ? 'show' : ''}}" catchtap="preventTap" catchtouchmove="preventMove">
+<view class="modal-mask {{animateShow ? 'show' : ''}}" wx:if="{{visible}}" catchtap="onClose" catchtouchmove="preventMove"></view>
+<view class="modal-container {{animateShow ? 'show' : ''}}" wx:if="{{visible}}" catchtap="preventTap" catchtouchmove="preventMove">
   <view class="form-sheet">
     <view class="modal-header">
       <text class="modal-title">{{isEdit ? '编辑资产' : '记一笔'}}</text>
       <view class="close-btn" bindtap="onClose">×</view>
     </view>
 
-    <scroll-view scroll-y class="modal-body" style="max-height: 60vh;">
+    <scroll-view scroll-y class="modal-body" style="max-height: 80vh;">
       <form bindsubmit="onSubmit">
         <view class="form-group">
           <view class="form-item">
             <view class="label">资产名称</view>
-            <input class="input" name="name" value="{{formData.name}}" placeholder="请输入资产名称" />
+            <input class="input" name="name" value="{{formData.name}}" placeholder="请输入" />
           </view>
           
           <view class="form-item">
             <view class="label">购入价格</view>
-            <input class="input" name="purchasePrice" type="number" value="{{formData.purchasePrice}}" placeholder="请输入正整数" />
+            <view class="input-with-unit">
+              <input class="input flex-1" name="purchasePrice" type="number" value="{{formData.purchasePrice}}" placeholder="请输入" />
+              <text class="unit">元</text>
+            </view>
           </view>
 
           <view class="form-item">
             <view class="label">预计使用</view>
             <view class="input-with-unit">
-              <input class="input flex-1" name="expectedDays" type="number" value="{{formData.expectedDays}}" placeholder="请输入天数" />
+              <input class="input flex-1" name="expectedDays" type="number" value="{{formData.expectedDays}}" placeholder="请输入" />
               <text class="unit">天</text>
             </view>
           </view>
 
           <view class="form-item">
             <view class="label">购入日期</view>
-            <picker mode="date" value="{{formData.purchaseDate}}" bindchange="onDateChange" data-field="purchaseDate">
+            <picker mode="date" value="{{formData.purchaseDate}}" end="{{today}}" bindchange="onDateChange" data-field="purchaseDate">
               <view class="picker {{formData.purchaseDate ? '' : 'placeholder'}}">
                 {{formData.purchaseDate || '请选择日期'}}
               </view>
@@ -59,7 +62,7 @@
             </view>
             <view class="form-item">
               <view class="label">卖出日期</view>
-              <picker mode="date" value="{{formData.soldDate}}" bindchange="onDateChange" data-field="soldDate">
+              <picker mode="date" value="{{formData.soldDate}}" end="{{today}}" bindchange="onDateChange" data-field="soldDate">
                 <view class="picker {{formData.soldDate ? '' : 'placeholder'}}">
                   {{formData.soldDate || '请选择日期'}}
                 </view>
@@ -70,7 +73,7 @@
           <!-- 报废时显示报废日期 -->
           <view class="form-item" wx:if="{{formData.status === 'retired'}}">
             <view class="label">报废日期</view>
-            <picker mode="date" value="{{formData.retiredDate}}" bindchange="onDateChange" data-field="retiredDate">
+            <picker mode="date" value="{{formData.retiredDate}}" end="{{today}}" bindchange="onDateChange" data-field="retiredDate">
               <view class="picker {{formData.retiredDate ? '' : 'placeholder'}}">
                 {{formData.retiredDate || '请选择日期'}}
               </view>

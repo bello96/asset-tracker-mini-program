@@ -74,7 +74,7 @@
   </view>
 
   <!-- 底部占位，防止被tabBar遮挡 -->
-  <view style="height: 120rpx;"></view>
+  <view style="height: 200rpx;"></view>
 
   <!-- 表单弹窗 -->
   <asset-form-modal 

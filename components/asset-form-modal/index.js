@@ -22,16 +22,30 @@ Component({
         assetId
       );
       if (show) {
+        this.setData({ visible: true }, () => {
+          setTimeout(() => {
+            this.setData({ animateShow: true });
+          }, 50);
+        });
         if (assetId) {
           this.loadAsset(assetId);
         } else {
           this.resetForm();
         }
+      } else {
+        this.setData({ animateShow: false });
+        // 延迟隐藏，等待动画结束
+        setTimeout(() => {
+          this.setData({ visible: false });
+        }, 300);
       }
     },
   },
 
   data: {
+    visible: false,
+    animateShow: false,
+    today: new Date().toISOString().split("T")[0],
     isEdit: false,
     formData: {
       name: "",
@@ -50,7 +64,7 @@ Component({
       { value: "sold", label: "已卖出" },
       { value: "retired", label: "已报废" },
     ],
-    presetTags: ["数码", "家居", "家电", "服装", "化妆品"],
+    presetTags: ["数码", "家具", "家电", "服装", "化妆品"],
     selectedTags: [],
     customTag: "",
   },
